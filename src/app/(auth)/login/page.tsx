@@ -3,14 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
 import { AlertCircle } from "lucide-react";
 import { loginSchema } from "@/lib/validations/auth";
-import { loginWithCredentialsAction } from "@/actions/auth.actions";
 
 export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { update } = useSession();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
 
   const [email, setEmail] = useState("");
@@ -31,18 +31,21 @@ export default function LoginPage() {
     }
 
     setPending(true);
-    const res = await loginWithCredentialsAction(
-      parsed.data.email,
-      parsed.data.password
-    );
-    setPending(false);
+    const res = await signIn("credentials", {
+      email: parsed.data.email,
+      password: parsed.data.password,
+      redirect: false,
+    });
 
-    if (!res.success) {
-      setServerError(res.message);
+    if (res?.error) {
+      setPending(false);
+      setServerError("Invalid email or password.");
       return;
     }
 
-    router.push(callbackUrl);
+    await update();
+    setPending(false);
+    router.replace(callbackUrl);
     router.refresh();
   };
 
