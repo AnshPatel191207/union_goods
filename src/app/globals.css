@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf6f1;
+  --foreground: #24150e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", "Trebuchet MS", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Coffee & Cream Palette */
+  --color-slate-50: #faf6f1;
+  --color-slate-100: #f3eae0;
+  --color-slate-200: #e4d5c5;
+  --color-slate-300: #d1baa4;
+  --color-slate-400: #a68a72;
+  --color-slate-500: #7d604b;
+  --color-slate-600: #5e4332;
+  --color-slate-700: #462f22;
+  --color-slate-800: #332016;
+  --color-slate-900: #24150e;
+  --color-slate-950: #170c07;
+
+  /* Roasted Caramel Accent */
+  --color-sky-50: #fdf6ee;
+  --color-sky-100: #f9e8d2;
+  --color-sky-200: #f1cfa4;
+  --color-sky-300: #e5b274;
+  --color-sky-400: #d4934a;
+  --color-sky-500: #b87333;
+  --color-sky-600: #9a5b22;
+  --color-sky-700: #7d4618;
+  --color-sky-800: #613513;
+  --color-sky-900: #4a270f;
+  --color-sky-950: #301808;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
