@@ -79,7 +79,7 @@ async function seed() {
   }
   console.log(`Processed ${upsertedCount} products from data/product.json.`);
 
-  const adminEmail = "admin@velora.store";
+  const adminEmail = "admin@uniongoods.store";
   const existingAdmin = await User.findOne({ email: adminEmail });
   if (!existingAdmin) {
     const hashedPassword = await bcrypt.hash("Admin@123456", 12);
@@ -94,7 +94,7 @@ async function seed() {
     console.log(`Admin user already exists: ${adminEmail}`);
   }
 
-  const demoUserEmail = "user@velora.store";
+  const demoUserEmail = "user@uniongoods.store";
   const existingUser = await User.findOne({ email: demoUserEmail });
   if (!existingUser) {
     const hashedPassword = await bcrypt.hash("User@123456", 12);

@@ -42,7 +42,7 @@ export const useWishlistStore = create<WishlistState>()(
       isWishlisted: (productId) => get().productIds.includes(productId),
     }),
     {
-      name: "velora-wishlist-storage",
+      name: "union-goods-wishlist-storage",
       storage: createJSONStorage(() => localStorage),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);

@@ -1,4 +1,4 @@
-# Velora Store — Full-Stack Next.js E-Commerce Platform
+# Union Goods — Full-Stack Next.js E-Commerce Platform
 
 A full-stack e-commerce web application built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB + Mongoose**, **Auth.js (NextAuth v5)**, **Zustand**, **React Hook Form**, and **Zod**.
 
@@ -67,8 +67,8 @@ A full-stack e-commerce web application built with **Next.js (App Router)**, **T
 
 | Role | Email | Password |
 | --- | --- | --- |
-| **Admin** | `admin@velora.store` | `Admin@123456` |
-| **Customer** | `user@velora.store` | `User@123456` |
+| **Admin** | `admin@uniongoods.store` | `Admin@123456` |
+| **Customer** | `user@uniongoods.store` | `User@123456` |
 
 ---
 
@@ -110,7 +110,7 @@ Revenue is recorded in the `RevenueEntry` collection (`src/models/RevenueEntry.t
 - **Why No Redux/Context Provider Is Needed for Zustand**: Zustand stores are module-level hooks that subscribe components directly to slices of state without wrapping the tree in a state context provider (only `SessionProvider` from Auth.js is used for authentication state).
 - **Why Backend Product Data Is Not Stored in Zustand**: Product catalog data, prices, and stock levels change frequently and are fetched on the server via Server Components and MongoDB. Keeping the database as the source of truth prevents stale prices or overselling.
 - **How Cart Sync Works**:
-  1. Guest carts live in `localStorage` (`velora-cart-storage`).
+  1. Guest carts live in `localStorage` (`union-goods-cart-storage`).
   2. Immediately after login, `CartSyncManager` (`src/components/providers/AppProviders.tsx`) sends local items to `syncCartOnLoginAction`, which merges them with the user's `Cart` document in MongoDB (combining quantities for matching `productId + variant`, capping at available stock, and dropping inactive products).
   3. While logged in, cart mutations update both Zustand and MongoDB (`saveCartToDbAction`), and `placeOrderAction` always reads items and prices from the database.
   4. On logout, the local Zustand cart is cleared while the user's database cart remains preserved for their next login.

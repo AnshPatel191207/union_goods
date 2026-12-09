@@ -97,7 +97,7 @@ export const useCartStore = create<CartState>()(
       setItems: (items) => set({ items }),
     }),
     {
-      name: "velora-cart-storage",
+      name: "union-goods-cart-storage",
       storage: createJSONStorage(() => localStorage),
       onRehydrateStorage: () => (state) => {
         state?.setHasHydrated(true);

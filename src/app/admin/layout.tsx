@@ -57,7 +57,7 @@ export default async function AdminLayout({
       <aside className="hidden w-64 shrink-0 flex-col bg-slate-950 text-slate-300 md:flex">
         <div className="flex h-16 items-center justify-between border-b border-slate-800 px-6">
           <span className="text-base font-extrabold tracking-tight text-white">
-            Velora <span className="text-sky-400">ADMIN</span>
+            Union <span className="text-sky-400">ADMIN</span>
           </span>
         </div>
 
@@ -92,7 +92,7 @@ export default async function AdminLayout({
         <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
           <div className="flex items-center gap-3">
             <span className="text-sm font-bold text-slate-900 md:hidden">
-              Velora Admin
+              Union Admin
             </span>
             <nav className="flex gap-2 md:hidden">
               {ADMIN_NAV.map((item) => (
