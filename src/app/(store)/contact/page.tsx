@@ -22,7 +22,7 @@ export default function ContactPage() {
               Headquarters
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              420 Market Street, Suite 300
+              Ahmedabad, Gujarat, India
             </p>
             <p className="mt-1 text-xs text-slate-500">San Francisco, CA</p>
           </div>
